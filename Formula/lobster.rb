@@ -1,8 +1,8 @@
 class Lobster < Formula
   desc "Intelligent web stress testing CLI with auto URL discovery"
   homepage "https://github.com/1mb-dev/lobster"
-  url "https://github.com/1mb-dev/lobster/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "570c77d672c5a998c93e10e3ae5cdef99d7fab61f0c628fa7fd3081f2e4cbbbf"
+  url "https://github.com/1mb-dev/lobster/archive/refs/tags/v2.1.1.tar.gz"
+  sha256 "67b7aec68223a7bc1bbfce26680f7f436f2bd4ab71897587d631bf82c7f3f808"
   license "MIT"
   head "https://github.com/1mb-dev/lobster.git", branch: "main"
 
