@@ -1,0 +1,43 @@
+name: livecheck
+
+on:
+  # Upstream tags drift with no commit here. The daily run fails while any formula
+  # is behind, so a red schedule means a bump is due.
+  schedule:
+    - cron: "47 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  livecheck:
+    name: formulas are current
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout into Homebrew Taps
+        uses: actions/checkout@v7
+        with:
+          path: homebrew-tap
+
+      - name: Symlink as 1mb-dev/tap
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/1mb-dev"
+          ln -s "$GITHUB_WORKSPACE/homebrew-tap" \
+            "$(brew --repository)/Library/Taps/1mb-dev/homebrew-tap"
+          brew tap | grep '^1mb-dev/tap$'
+
+      - name: Trust the tap
+        run: brew trust --tap 1mb-dev/tap
+
+      - name: brew livecheck
+        run: |
+          brew livecheck --tap 1mb-dev/tap --formula --json -q > livecheck.json
+          outdated=$(jq -r '.[] | select(.version.outdated) | "\(.formula): \(.version.current) -> \(.version.latest)"' livecheck.json)
+          if [ -n "$outdated" ]; then
+            printf '%s\n' "$outdated"
+            echo "::error::formulas behind upstream: $(printf '%s' "$outdated" | tr '\n' ';')"
+            exit 1
+          fi
+          echo "All formulas current."
