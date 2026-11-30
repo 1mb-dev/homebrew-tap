@@ -21,6 +21,13 @@ jobs:
         with:
           path: homebrew-tap
 
+      - name: Set up Homebrew
+        # Ubuntu runners ship Homebrew at /home/linuxbrew but leave it off PATH
+        # for non-login shells; --repository returns empty without this.
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
+
       - name: Symlink as 1mb-dev/tap
         run: |
           mkdir -p "$(brew --repository)/Library/Taps/1mb-dev"
