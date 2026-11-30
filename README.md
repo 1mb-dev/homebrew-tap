@@ -45,6 +45,8 @@ brew uninstall <formula>
 # 4. Open a PR — CI re-runs the same checks. Merge on green.
 ```
 
+The daily `livecheck` run (`.github/workflows/livecheck.yml`) fails when any formula is behind its upstream tag; a red run there means a bump is due.
+
 ## Troubleshooting
 
 **SHA mismatch on `brew install` after the formula was working.** We never retag releases. If a version ships broken, we cut a new patch (e.g., v0.1.1 → v0.1.2) rather than rewriting the tag. A mid-life SHA mismatch always indicates upstream changed something, not a tap bug — file an issue against the upstream repo, not this one.
