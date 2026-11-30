@@ -1,8 +1,8 @@
 class Gowsay < Formula
   desc "Modern cowsay in Go: CLI, REST API, and web UI in a single binary"
   homepage "https://github.com/1mb-dev/gowsay"
-  url "https://github.com/1mb-dev/gowsay/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "331ab35ec51ad58566d54717a257feed8595ddfad46ef38715e2c57a443072c7"
+  url "https://github.com/1mb-dev/gowsay/archive/refs/tags/v2.0.3.tar.gz"
+  sha256 "7b38089a7a259f63a6319f44c3972e0c574af102176f848fd2aeb49cb8c76520"
   license "MIT"
   head "https://github.com/1mb-dev/gowsay.git", branch: "main"
 
