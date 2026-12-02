@@ -1,8 +1,8 @@
 class Gowsay < Formula
   desc "Cowsay in Go: CLI, HTTP API, Slack command, and web UI in a single binary"
   homepage "https://github.com/1mb-dev/gowsay"
-  url "https://github.com/1mb-dev/gowsay/archive/refs/tags/v3.0.1.tar.gz"
-  sha256 "f98b5ac5ae8047faa83c8b8debb99ab99c042bb5a3bae880e0a026cd8cd7e251"
+  url "https://github.com/1mb-dev/gowsay/archive/refs/tags/v3.0.2.tar.gz"
+  sha256 "a99f61ddac76f41e8b5cc5cea3581a8a9b76634cb19ab958b7b6905ebe67bdbd"
   license "MIT"
   head "https://github.com/1mb-dev/gowsay.git", branch: "main"
 
